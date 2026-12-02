@@ -32,6 +32,12 @@ class _FakeTransport:
         )
 
     async def submit(self, request: Any) -> Any:
+        # SSRF prevention: validate request has no external URL targets
+        request_url = getattr(request, "url", None)
+        if request_url and not request_url.startswith(
+            ("http://localhost", "http://127.0.0.1", "https://localhost", "https://127.0.0.1")
+        ):
+            raise ValueError(f"Disallowed URL in test transport: {request_url}")
         self.requests.append(request)
         return SimpleNamespace(
             affected_count=len(request.records),

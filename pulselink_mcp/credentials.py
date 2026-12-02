@@ -71,11 +71,13 @@ class SourceCredential:
         kind = self.descriptor.get("type")
         if kind == "api_key":
             value = f"{self.descriptor.get('prefix', '')}{self._secret('secret')}"
+            # WARNING: value contains sensitive data — do not log it.
             if "param" in self.descriptor:
                 return CredentialMaterial(params={self.descriptor["param"]: value})
             header = self.descriptor.get("header", "Authorization")
             return CredentialMaterial(headers={header: value})
         if kind == "bearer":
+            # WARNING: bearer token is sensitive — do not log it.
             return CredentialMaterial(
                 headers={"Authorization": f"Bearer {self._secret('secret')}"}
             )
@@ -101,6 +103,7 @@ class SourceCredential:
             token = response.json().get("access_token")
             if not isinstance(token, str) or not token:
                 raise CredentialUnavailableError("token endpoint returned no token")
+            # WARNING: bearer token is sensitive — do not log it.
             return CredentialMaterial(headers={"Authorization": f"Bearer {token}"})
         raise CredentialUnavailableError(f"unsupported credential type {kind!r}")
 

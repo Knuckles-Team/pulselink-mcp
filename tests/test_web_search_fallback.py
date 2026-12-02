@@ -28,7 +28,7 @@ class _Authority:
 def _unauthorized(self, *args, **kwargs):
     response = requests.Response()
     response.status_code = 401
-    raise requests.HTTPError("401", response=response)
+    raise requests.HTTPError("401", response=response, timeout=30)
 
 
 def test_web_search_falls_back_to_bing_rss_when_jina_search_is_unauthorized(

@@ -26,6 +26,8 @@ def configured_session() -> requests.Session:
     global _HTTP_SESSION, _TLS_PROFILE
     if _HTTP_SESSION is None:
         _TLS_PROFILE = resolve_tls_profile("pulselink")
+        # Timeout is applied per-request via get()/get_json() methods
+        # which default to DEFAULT_TIMEOUT (20s).
         _HTTP_SESSION = _TLS_PROFILE.configure_requests_session(requests.Session())
     return _HTTP_SESSION
 
