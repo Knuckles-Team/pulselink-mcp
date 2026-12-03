@@ -2,10 +2,12 @@
 from __future__ import annotations
 
 import logging
+import os
 import sys
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
+from scion_sdk.adapters.bookmark_source import BookmarkReader, register_bookmark_tool
 from scion_sdk.config import load_config
 from scion_sdk.connector_identity import (
     connector_version as _connector_version,
@@ -28,6 +30,9 @@ __version__ = _connector_version("pulselink_mcp")
 logger = logging.getLogger("MCP_Server")
 logger.setLevel(logging.INFO)
 
+BOOKMARK_ROOT_ENV = "PULSELINK_BOOKMARK_ROOT"
+BOOKMARK_VOCABULARY_REVISION = "pulselink-v1"
+
 
 def _build_mcp(
     client: PulseLinkClient, *, command_args: list[str] | None = None
@@ -49,6 +54,7 @@ def _build_mcp(
     )
 
     register_server_surface(mcp, client)
+    register_bookmark_reader(mcp)
 
     for mw in middlewares:
         mcp.add_middleware(mw)
@@ -67,6 +73,24 @@ def register_server_surface(mcp: Any, client: PulseLinkClient) -> None:
             ("pulse", "PULSETOOL", lambda target: register_pulse_tools(target, client))
         ],
     )
+
+
+def register_bookmark_reader(mcp: Any, root: str | None = None) -> bool:
+    """Serve the offline bookmark reader over the one authorized directory.
+
+    ``PULSELINK_BOOKMARK_ROOT`` names that directory. There is no default: a
+    missing key skips registration. Refusals are the SDK reader's typed codes.
+    """
+    configured = root if root is not None else os.environ.get(BOOKMARK_ROOT_ENV, "")
+    if not configured.strip():
+        return False
+    reader = BookmarkReader(
+        Path(configured),
+        vocabulary_revision=BOOKMARK_VOCABULARY_REVISION,
+        domains={},
+    )
+    register_bookmark_tool(mcp, reader)
+    return True
 
 
 def get_mcp_instance(*, command_args: list[str] | None = None) -> tuple[Any, Any, Any]:
