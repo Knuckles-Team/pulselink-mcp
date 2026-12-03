@@ -13,9 +13,10 @@ from types import SimpleNamespace
 from typing import Any
 
 import pytest
-from scion_sdk.ingest import IngestError, KnowledgeIngest
+from scion_sdk.ingest import AcceptedContract, IngestError, KnowledgeIngest
 
 from pulselink_mcp.kg_ingest import (
+    CONTRACT,
     ingest_documents,
     ingest_entities,
     ingest_pulse_documents,
@@ -25,6 +26,9 @@ from pulselink_mcp.kg_ingest import (
 class _FakeTransport:
     def __init__(self) -> None:
         self.requests: list[Any] = []
+
+    async def accepted_contract(self, _connector):
+        return AcceptedContract(CONTRACT.digest)
 
     async def source_status(self, connector: str, stream: str) -> Any:  # noqa: V107
         return SimpleNamespace(
@@ -53,8 +57,8 @@ def _records_by_id(request: Any) -> dict[str, Any]:
 
 
 def _node_type_of(record: Any) -> str:
-    # mapping_reference: "manifest:<connector>#schema_mappings/<node_type>"
-    return record.mapping_reference.rsplit("/", 1)[-1]
+    # mapping_reference: "contract:<connector>#<node_type>"
+    return record.mapping_reference.rsplit("#", 1)[-1]
 
 
 def _relationship_name_of(rel: Any) -> str:

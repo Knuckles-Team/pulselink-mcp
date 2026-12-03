@@ -8,13 +8,15 @@ and raises ``IngestError`` when the authoritative engine cannot commit.
 
 from __future__ import annotations
 
+import hashlib
 import json
+from pathlib import Path
 from typing import Any
 
 from scion_sdk.ingest import (
     ChangeSet,
+    ContractSource,
     Entity,
-    IngestBinding,
     IngestError,
     KnowledgeIngest,
     Relationship,
@@ -28,7 +30,15 @@ from pulselink_mcp.social_entities import (
 
 _SOURCE = "pulselink-mcp"
 _DOMAIN = "pulselink"
-_BINDING = IngestBinding(connector=_SOURCE, stream=_DOMAIN)
+#: The local declaration the engine must have accepted: the connector's mappings.
+_DECLARATION = Path(__file__).parent / "ontology" / "mappings" / "source.yaml"
+
+#: The contract every binding of this connector runs under; its digest is the
+#: SHA-256 of the shipped mapping declaration, so a changed declaration is
+#: refused (``contract_not_accepted``) until the engine accepts the new one.
+CONTRACT = ContractSource(digest=hashlib.sha256(_DECLARATION.read_bytes()).hexdigest())
+
+_BINDING = CONTRACT.bind(_SOURCE, _DOMAIN)
 
 
 def _to_entity(record: dict[str, Any]) -> Entity:
