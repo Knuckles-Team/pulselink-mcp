@@ -21,14 +21,14 @@ text = "MIT"
 mcp = [ "scion-sdk[mcp]>=0.14.1,<0.15",]
 # Heavy / fragile transport deps stay OPTIONAL + lazy-imported (keyless-first):
 # the keyless web/forum/news/dev sources need only `requests` (via scion-sdk).
-youtube = [ "yt-dlp>=2026.8.19",]
+youtube = [ "yt-dlp>=2026.11.23",]
 feeds = [ "feedparser>=6.0.14",]  # kept for compatibility; feedparser is now a core dependency
 audio = [ "faster-whisper>=1.2.1",]
 sources = [ "pulselink-mcp[youtube,feeds]>=2.3.5",]
 all = [ "pulselink-mcp[mcp,youtube,feeds,audio]>=2.2.0",]
 test = [
-    "pytest-xdist>=3.8.0", "pytest>=9.1.1", "pytest-asyncio>=1.4.0", "pytest-cov>=7.1.0",
-    "feedparser>=6.0.14", "yt-dlp>=2026.8.19",]
+    "pytest-xdist>=3.8.0", "pytest>=9.2.0", "pytest-asyncio>=1.5.0", "pytest-cov>=7.1.0",
+    "feedparser>=6.0.14", "yt-dlp>=2026.11.23",]
 
 [project.scripts]
 pulselink-mcp = "pulselink_mcp.mcp_server:mcp_server"
