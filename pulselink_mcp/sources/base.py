@@ -131,7 +131,7 @@ class SourceLadder:
                 return result
             except CapabilityUnsupported:
                 continue
-            except Exception as exc:  # noqa: BLE001 — try the next backend in the ladder
+            except Exception as exc:  # try the next backend in the ladder
                 errors.append(f"{backend.name}: {type(exc).__name__}")
                 logger.warning(
                     "[%s] backend %s failed %s (error_type=%s)",
@@ -146,16 +146,16 @@ class SourceLadder:
         )
 
     def search(self, query: str, cursor: str | None, limit: int) -> PulseResult:
-        return self._run("search", query, cursor, limit)  # type: ignore[return-value]
+        return self._run("search", query, cursor, limit)
 
     def fetch(self, url_or_id: str) -> PulseDocument:
-        return self._run("fetch", url_or_id)  # type: ignore[return-value]
+        return self._run("fetch", url_or_id)
 
     def list_items(self, channel: str, cursor: str | None, limit: int) -> PulseResult:
-        return self._run("list_items", channel, cursor, limit)  # type: ignore[return-value]
+        return self._run("list_items", channel, cursor, limit)
 
     def transcribe(self, url_or_id: str) -> PulseDocument:
-        return self._run("transcribe", url_or_id)  # type: ignore[return-value]
+        return self._run("transcribe", url_or_id)
 
     def health(self) -> list[BackendHealth]:
         return [backend.health() for backend in self.backends]

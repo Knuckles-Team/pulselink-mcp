@@ -19,7 +19,7 @@ def _tools(client: Any) -> dict:
 
             return decorator
 
-    register_pulse_tools(MockMCP(), client)  # type: ignore[arg-type]
+    register_pulse_tools(MockMCP(), client)
     return tools
 
 
