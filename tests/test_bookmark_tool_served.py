@@ -24,9 +24,7 @@ async def _call(mcp, path: str):
         names = {tool.name for tool in await client.list_tools()}
         if "bookmarks_read" not in names:
             return names, None
-        result = await client.call_tool(
-            "bookmarks_read", {"request": _request(path)}
-        )
+        result = await client.call_tool("bookmarks_read", {"request": _request(path)})
         return names, result
 
 
