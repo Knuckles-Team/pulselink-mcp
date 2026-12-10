@@ -27,7 +27,7 @@ class YouTubeBackend(SourceBackend):
     def _ydl(self, opts: dict):
         try:
             from yt_dlp import YoutubeDL
-        except ImportError as exc:  # pragma: no cover - optional dep
+        except ImportError as exc:  # optional dep
             raise CapabilityUnsupported(
                 "yt-dlp not installed — install pulselink-mcp[youtube]"
             ) from exc
@@ -124,7 +124,7 @@ def _extract_subtitle_text(info: dict) -> str:
         )
         try:
             raw = configured_session().get(chosen["url"], timeout=30).text
-        except Exception:  # nosec B112  # noqa: BLE001 - best-effort: skip a caption track that fails to download and try the next language
+        except Exception:  # best-effort: skip a caption track that fails to download and try the next language
             continue
         return _strip_caption_markup(raw, chosen.get("ext", ""))
     return ""
@@ -179,7 +179,7 @@ class PodcastBackend(SourceBackend):
 
         try:
             from faster_whisper import WhisperModel
-        except ImportError as exc:  # pragma: no cover - optional dep
+        except ImportError as exc:  # optional dep
             raise CapabilityUnsupported(
                 "faster-whisper not installed — install pulselink-mcp[audio]"
             ) from exc

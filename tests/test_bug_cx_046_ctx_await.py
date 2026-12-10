@@ -31,7 +31,7 @@ async def test_pulse_status_awaits_ctx_info():
     mock_mcp: Any = MockMCP()
     mock_client = MagicMock()
     mock_client.status.return_value = {"ok": True}
-    register_pulse_tools(mock_mcp, mock_client)  # type: ignore
+    register_pulse_tools(mock_mcp, mock_client)
 
     mock_ctx = MagicMock()
     mock_ctx.info = AsyncMock()

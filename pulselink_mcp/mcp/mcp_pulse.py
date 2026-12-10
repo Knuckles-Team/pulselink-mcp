@@ -40,7 +40,7 @@ async def _maybe_ingest(source: str, result: dict) -> dict:
 
     try:
         await ingest_pulse_documents(source, docs)
-    except Exception as exc:  # noqa: BLE001 - reported to the caller below
+    except Exception as exc:  # reported to the caller below
         logger.warning("pulse ingest failed for %s: %s", source, exc)
         return {**result, "ingest": {"ingested": None, "error": str(exc)}}
     return result
@@ -73,7 +73,7 @@ def register_pulse_tools(mcp: FastMCP, client: PulseLinkClient) -> None:
             return await _maybe_ingest(source, result)
         except CredentialAuthorityUnavailable:
             raise
-        except Exception as exc:  # noqa: BLE001 — surface as a tool error, not a crash
+        except Exception as exc:  # surface as a tool error, not a crash
             logger.exception("pulse operation failed for %s", source)
             return {"error": "Operation failed", "source": source, "cause": str(exc)}
 
@@ -91,7 +91,7 @@ def register_pulse_tools(mcp: FastMCP, client: PulseLinkClient) -> None:
             return await _maybe_ingest(source, result)
         except CredentialAuthorityUnavailable:
             raise
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             logger.exception("pulse operation failed for %s", source)
             return {"error": "Operation failed", "source": source, "cause": str(exc)}
 
@@ -116,7 +116,7 @@ def register_pulse_tools(mcp: FastMCP, client: PulseLinkClient) -> None:
             return await _maybe_ingest(source, result)
         except CredentialAuthorityUnavailable:
             raise
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             logger.exception("pulse operation failed for %s", source)
             return {"error": "Operation failed", "source": source, "cause": str(exc)}
 
@@ -136,7 +136,7 @@ def register_pulse_tools(mcp: FastMCP, client: PulseLinkClient) -> None:
             return await asyncio.to_thread(client.transcribe, target, source)
         except CredentialAuthorityUnavailable:
             raise
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             logger.exception("pulse operation failed for %s", source)
             return {"error": "Operation failed", "source": source, "cause": str(exc)}
 
@@ -182,7 +182,7 @@ def register_pulse_tools(mcp: FastMCP, client: PulseLinkClient) -> None:
                 )
         except CredentialAuthorityUnavailable:
             raise
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             logger.exception("pulse operation failed for %s", source)
             return {"error": "Operation failed", "source": source, "cause": str(exc)}
 
