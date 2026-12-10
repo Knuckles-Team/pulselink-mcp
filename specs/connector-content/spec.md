@@ -9,6 +9,7 @@ The `pulselink-mcp` server serves its packaged skills, prompts and ontology to a
 ## Delivery mapping
 
 Component: pulselink-mcp connector
+Part: conn.knowledge.pulselink-mcp — pulselink-mcp
 
 Code: ../../pulselink_mcp/__init__.py
 
