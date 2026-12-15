@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 from pathlib import Path
 from typing import Any
 
@@ -22,11 +23,20 @@ from scion_sdk.ingest import (
     Relationship,
     current_ingest,
 )
+from scion_sdk.links import (
+    LINK_KEY_NODE_TYPE,
+    LinkContractError,
+    get_contract,
+    key_node_id,
+    normalize_key,
+)
 
 from pulselink_mcp.social_entities import (
     extract_structured_entities,
     to_kg_rows,
 )
+
+logger = logging.getLogger("pulselink_mcp.kg")
 
 _SOURCE = "pulselink-mcp"
 _DOMAIN = "pulselink"
@@ -39,6 +49,10 @@ _DECLARATION = Path(__file__).parent / "ontology" / "mappings" / "source.yaml"
 CONTRACT = ContractSource(digest=hashlib.sha256(_DECLARATION.read_bytes()).hexdigest())
 
 _BINDING = CONTRACT.bind(_SOURCE, _DOMAIN)
+
+#: The citation-to-capture join: a search result is a reference, keyed by its result URL.
+CITATION_CONTRACT = "source-citation-link"
+CITATION_RELATIONSHIP = "citesCapture"
 
 
 def _to_entity(record: dict[str, Any]) -> Entity:
@@ -170,12 +184,64 @@ def _author_contribution(
     return nodes, relationships
 
 
+def _citation_contribution(
+    source: str,
+    ext: str,
+    d: dict[str, Any],
+    seen_entities: set[str],
+    refused: list[str],
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Build the :SearchResult node and its link to the shared citation key node.
+
+    The key is the ``source-citation-link`` contract's normalization of the
+    result URL. A document with no URL links nothing; a URL that is no key
+    refuses that one edge (the id is appended to ``refused``) and the result node
+    is still written.
+    """
+    url = _present(d.get("url"))
+    if url is None:
+        return [], []
+    result_id = f"pulselink:result:{source}:{ext}"
+    nodes = [
+        {
+            "id": result_id,
+            "node_type": "SearchResult",
+            "url": url,
+            "title": _present(d.get("title")),
+            "sourceKey": source,
+        }
+    ]
+    contract = get_contract(CITATION_CONTRACT)
+    try:
+        key = normalize_key(contract, url)
+    except LinkContractError as exc:
+        logger.warning("pulse link key refused for %s: %s", result_id, exc.code)
+        refused.append(result_id)
+        return [_drop_none_values(nodes[0])], []
+    node_id = key_node_id(contract, key)
+    if node_id not in seen_entities:
+        seen_entities.add(node_id)
+        nodes.append(
+            {
+                "id": node_id,
+                "node_type": LINK_KEY_NODE_TYPE,
+                "contract": contract.name,
+                "key": key,
+            }
+        )
+    relationships = [
+        {"source": result_id, "target": node_id, "relationship": CITATION_RELATIONSHIP}
+    ]
+    return [_drop_none_values(n) for n in nodes], relationships
+
+
 def _map_one_document(
     source: str,
     src_id: str,
     d: dict[str, Any],
     seen_people: set[str],
     seen_entities: set[str],
+    refused: list[str],
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """Map one PulseDocument dict → (nodes, relationships); ([], []) to skip it."""
     ext = str(d.get("id") or "").strip()
@@ -197,11 +263,17 @@ def _map_one_document(
     nodes.extend(author_nodes)
     relationships.extend(author_edges)
 
+    result_nodes, result_edges = _citation_contribution(
+        source, ext, d, seen_entities, refused
+    )
+    nodes.extend(result_nodes)
+    relationships.extend(result_edges)
+
     return nodes, relationships
 
 
 def _map_documents(
-    source: str, documents: list[dict[str, Any]]
+    source: str, documents: list[dict[str, Any]], refused: list[str] | None = None
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """Map PulseDocument dicts → (typed entity nodes, relationships).
 
@@ -217,10 +289,11 @@ def _map_documents(
     relationships: list[dict[str, Any]] = []
     seen_people: set[str] = set()
     seen_entities: set[str] = set()
+    refusals: list[str] = [] if refused is None else refused
 
     for d in documents or []:
         doc_nodes, doc_relationships = _map_one_document(
-            source, src_id, d, seen_people, seen_entities
+            source, src_id, d, seen_people, seen_entities, refusals
         )
         nodes.extend(doc_nodes)
         relationships.extend(doc_relationships)
@@ -239,8 +312,10 @@ async def ingest_pulse_documents(
     ``documents`` is the ``documents`` list of a ``pulse_search``/``pulse_list`` result
     (or a single fetched doc wrapped in a list).
     """
-    nodes, relationships = _map_documents(source, documents)
+    refused: list[str] = []
+    nodes, relationships = _map_documents(source, documents, refused)
     # Only the lone :PulseSource node means nothing usable was mapped.
     if len(nodes) <= 1:
         raise IngestError("PulseLink ingest requires at least one document")
-    return await ingest_entities(nodes, relationships, ingest=ingest)
+    written = await ingest_entities(nodes, relationships, ingest=ingest)
+    return {**written, "link_refusals": len(refused)}

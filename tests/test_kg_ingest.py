@@ -133,8 +133,8 @@ async def test_ingest_pulse_documents_maps_source_person_and_links(ingest):
         }
     ]
     res = await ingest_pulse_documents("hackernews", documents, ingest=service)
-    # 3 nodes: PulseSource + Document + Person
-    assert res == {"nodes": 3, "edges": 2}
+    # 5 nodes: PulseSource + Document + Person + SearchResult + LinkKey
+    assert res == {"nodes": 5, "edges": 3, "link_refusals": 0}
     records = _records_by_id(transport.requests[0])
     assert _node_type_of(records["pulselink:source:hackernews"]) == "PulseSource"
     doc = records["pulselink:document:hackernews:42"]
@@ -170,7 +170,7 @@ async def test_ingest_pulse_documents_dedupes_author_person(ingest):
     ]
     res = await ingest_pulse_documents("reddit", documents, ingest=service)
     # PulseSource + 2 Documents + 1 shared Person = 4 nodes; 2 fromSource + 2 authoredBy
-    assert res == {"nodes": 4, "edges": 4}
+    assert res == {"nodes": 4, "edges": 4, "link_refusals": 0}
     assert "pulselink:person:alice" in _records_by_id(transport.requests[0])
 
 

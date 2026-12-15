@@ -172,7 +172,7 @@ def test_sdk_loader_preserves_explicit_source_mapping_and_resource_contracts():
         len(actual.sources),
         len(actual.schema_mappings),
         len(actual.resources),
-    ) == (1, 2, 2)
+    ) == (1, 3, 3)
     sources = {item.source_id: item for item in actual.sources}
     for item in declared.SOURCES:
         for entry in item["connector_sources"]:

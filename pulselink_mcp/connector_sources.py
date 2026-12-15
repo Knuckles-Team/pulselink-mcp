@@ -44,6 +44,13 @@ SCHEMA_MAPPINGS = {
         },
         "ontology_class": None,
     },
+    "SearchResult": {
+        "fields": {
+            "sourceKey": "xsd:string",
+            "url": "xsd:string",
+        },
+        "ontology_class": "SearchResult",
+    },
     "SourceBackend": {
         "fields": {
             "backendName": "xsd:string",
@@ -60,6 +67,11 @@ RESOURCES = (
         "id_prefix": "pulsesource",
         "label": "Pulse Source",
         "name": "PulseSource",
+    },
+    {
+        "id_prefix": "searchresult",
+        "label": "Search Result",
+        "name": "SearchResult",
     },
     {
         "id_prefix": "sourcebackend",

@@ -40,6 +40,12 @@
     rdfs:domain core:Document ;
     rdfs:range core:Person .
 
+:citesCapture a owl:ObjectProperty ;
+    rdfs:label "cites capture" ;
+    rdfs:comment "Links a core:SearchResult to the shared web-capture key node of the page its hit names (link contract source-citation-link, role reference). The key is the digest of the canonical result address." ;
+    rdfs:subPropertyOf core:citesCapture ;
+    rdfs:domain core:SearchResult .
+
 # --- fields (owl:DatatypeProperty) ---
 
 :sourceKey a owl:DatatypeProperty ;
