@@ -1,0 +1,42 @@
+{
+  "topic": "pulselink-mcp — the connector serves its packaged content",
+  "voice": "af_heart",
+  "speed": 165,
+  "sentences": [
+    {
+      "beat": "hook",
+      "source": "README.md",
+      "text": "This repository is actively maintained - Contributions are welcome!"
+    },
+    {
+      "beat": "framing",
+      "source": "README.md",
+      "text": "pulselink-mcp serves its domain over MCP as an agent-connector-sdk connector."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "Used only by the optional X live-search capability."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "Each action-routed tool can be disabled individually via its toggle env var (set to false)."
+    },
+    {
+      "beat": "connect",
+      "source": "README.md",
+      "text": "Scion SDK core dependency (medulla[full])."
+    },
+    {
+      "beat": "start",
+      "source": "README.md",
+      "text": "This table is auto-generated from the live server — do not edit by hand."
+    },
+    {
+      "beat": "start",
+      "source": "README.md",
+      "text": "Every variable the server reads."
+    }
+  ]
+}
