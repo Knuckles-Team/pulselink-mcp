@@ -18,7 +18,14 @@ pip install pulselink-mcp
 | Extra | Install | Pulls in |
 |---|---|---|
 | `mcp` | `pip install "pulselink-mcp[mcp]"` | FastMCP MCP-server runtime (`scion-sdk`) |
+| `youtube` | `pip install "pulselink-mcp[youtube]"` | `yt-dlp`, for the `youtube` source |
+| `audio` | `pip install "pulselink-mcp[audio]"` | `faster-whisper`, for transcribing audio |
+| `sources` | `pip install "pulselink-mcp[sources]"` | `youtube` and `feeds` |
 | `all` | `pip install "pulselink-mcp[all]"` | Everything above |
+
+The source extras are imported lazily; the keyless web, forum, news and developer
+sources work without them. (`feeds` is kept for compatibility: `feedparser` is a
+core dependency.)
 
 ## From source
 

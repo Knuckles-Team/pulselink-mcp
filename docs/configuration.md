@@ -75,3 +75,35 @@ references only.
 5. Confirm traces arrive under the expected opaque tenant/run identifiers and
    contain no captured content.
 6. Record only sanitized pass/fail evidence and version identifiers.
+
+## Source credentials
+
+Keyless sources (`youtube`, `web`, `rss`, `news`, `hackernews`, `v2ex`, `bilibili`)
+need no configuration. Sources with a higher-fidelity authenticated backend
+(`x`, `reddit`, `github`, `linkedin`, `exa`) use it when a credential is set and
+otherwise fall back to the public or cookie backend. `pulse_status` reports each
+source's backend and credential health.
+
+`SOURCE_CREDENTIALS` is a JSON object mapping a source name to a descriptor.
+Every secret is a reference (`env://NAME` or `openbao://mount/path#field`),
+resolved on each use through the SDK credential provider and never retained,
+logged or echoed. Descriptor types:
+
+| `type` | Fields |
+|---|---|
+| `api_key` | `secret`; optional `prefix` (prepended to the value), `header` (default `Authorization`) or `param` (send as a query parameter instead) |
+| `bearer` | `secret`; sent as `Authorization: Bearer ...` |
+| `cookie_session` | `secret` holds a `name=value; name2=value2` cookie string |
+| `oauth2` | client-credentials flow: `token_url`, `client_id`, `client_secret_secret` |
+
+```json
+{
+  "github": {"type": "api_key", "secret": "env://GITHUB_TOKEN", "prefix": "token "},
+  "reddit": {"type": "bearer", "secret": "env://REDDIT_TOKEN"}
+}
+```
+
+## Offline bookmark reader
+
+Set `PULSELINK_BOOKMARK_ROOT` to the directory of saved bookmarks to serve. There
+is no default: when it is unset or blank, the reader is not registered.
