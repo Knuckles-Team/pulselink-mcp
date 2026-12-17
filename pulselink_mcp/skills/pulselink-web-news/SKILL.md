@@ -63,12 +63,9 @@ sources here are keyless; GitHub's token backend is optional.
 | `pulse_fetch` | Fetch a URL/id in full (readable web body, feed item, repo/file). |
 | `pulse_search` | Search a `source` for a `query` (`news`, `github`, `web`). `web` search uses Jina when it answers and falls back to a keyless Bing RSS feed (the Jina search endpoint now requires an API key). |
 | `pulse_list` | List a `channel` — for `rss`, the feed URL is the channel. |
+| `pulse_sources` | List the names of the registered sources. |
 | `pulse_status` | Per-source backend + credential health. |
 | `pulse_ingest` | Search/list then push documents into the KG. |
-
-The same operations are also served as client-method tools that take the same arguments:
-`pulselink_search`, `pulselink_fetch`, `pulselink_list_items`, `pulselink_transcribe`,
-`pulselink_status` and `pulselink_sources` (the list of source names).
 
 Valid `source` values here: `web`, `rss`, `news`, `github`. Documents are flat:
 `id`, `title`, `url`, `text`, `author`, `created_at`, plus `next_cursor`.

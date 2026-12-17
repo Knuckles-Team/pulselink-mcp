@@ -63,11 +63,9 @@ def _build_mcp(
 
 
 def register_server_surface(mcp: Any, client: PulseLinkClient) -> None:
-    """Register the original tools against the explicitly composed client."""
+    """Register the one generation of pulse_* tools against the composed client."""
     register_tool_surface(
         mcp,
-        client_cls=PulseLinkClient,
-        get_client=lambda: client,
         service="pulselink-mcp",
         registrars=[
             ("pulse", "PULSETOOL", lambda target: register_pulse_tools(target, client))

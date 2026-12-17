@@ -141,6 +141,13 @@ def register_pulse_tools(mcp: FastMCP, client: PulseLinkClient) -> None:
             return {"error": "Operation failed", "source": source, "cause": str(exc)}
 
     @mcp.tool(tags={"pulse"})
+    async def pulse_sources(ctx: Context | None = None) -> dict:
+        """List the names of the registered sources. CONCEPT:PK-OS.governance.search-fetch-list-transcribe"""
+        if ctx:
+            await ctx.info("pulse_sources")
+        return {"sources": await asyncio.to_thread(client.sources)}
+
+    @mcp.tool(tags={"pulse"})
     async def pulse_status(ctx: Context | None = None) -> dict:
         """Per-source backend + credential health (the doctor). CONCEPT:PK-OS.governance.search-fetch-list-transcribe"""
         if ctx:

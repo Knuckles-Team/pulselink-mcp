@@ -15,3 +15,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [ ] T009 [US1] CONN-PULSELINK-MCP-CONNECTOR-CONTENT-R009 Source steward agent.
 - [ ] T010 [US1] CONN-PULSELINK-MCP-CONNECTOR-CONTENT-R010 Web researcher agent.
 - [ ] T011 [US1] CONN-PULSELINK-MCP-CONNECTOR-CONTENT-R011 The connector declares what it provides to the core.
+- [ ] T012 [US1] CONN-PULSELINK-MCP-CONNECTOR-CONTENT-R012 Serve one generation of source tools, as pulse_*.

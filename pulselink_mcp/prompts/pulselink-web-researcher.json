@@ -11,13 +11,10 @@
   "agent": {
     "kind": "business-role",
     "tools": [
-      "pulselink_sources",
+      "pulse_sources",
       "pulse_search",
-      "pulselink_search",
       "pulse_fetch",
-      "pulselink_fetch",
-      "pulse_list",
-      "pulselink_list_items"
+      "pulse_list"
     ],
     "skills": [
       "pulselink-web-news",

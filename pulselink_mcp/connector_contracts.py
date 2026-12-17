@@ -14,30 +14,11 @@ CONTRACTS = (
         "search-a-source",
         (
             ToolStep(
-                "pulselink_sources",
+                "pulse_sources",
                 result=("sources",),
             ),
             ToolStep(
                 "pulse_search",
-                params=("source", "query", "cursor", "limit"),
-                result=("documents", "next_cursor", "backend"),
-                refusals=(
-                    Refusal(
-                        "UNKNOWN_SOURCE",
-                        "the source is not one of the registered sources",
-                    ),
-                    Refusal(
-                        "ALL_BACKENDS_FAILED",
-                        "every backend of the source ladder failed the request",
-                    ),
-                    Refusal(
-                        "CREDENTIAL_AUTHORITY_UNAVAILABLE",
-                        "the runtime credential authority is not available to the server",
-                    ),
-                ),
-            ),
-            ToolStep(
-                "pulselink_search",
                 params=("source", "query", "cursor", "limit"),
                 result=("documents", "next_cursor", "backend"),
                 refusals=(
@@ -79,25 +60,6 @@ CONTRACTS = (
                     ),
                 ),
             ),
-            ToolStep(
-                "pulselink_fetch",
-                params=("source", "target"),
-                result=("id", "url", "title", "text"),
-                refusals=(
-                    Refusal(
-                        "UNKNOWN_SOURCE",
-                        "the source is not one of the registered sources",
-                    ),
-                    Refusal(
-                        "ALL_BACKENDS_FAILED",
-                        "every backend of the source ladder failed the request",
-                    ),
-                    Refusal(
-                        "CREDENTIAL_AUTHORITY_UNAVAILABLE",
-                        "the runtime credential authority is not available to the server",
-                    ),
-                ),
-            ),
         ),
     ),
     ToolUseContract(
@@ -105,25 +67,6 @@ CONTRACTS = (
         (
             ToolStep(
                 "pulse_list",
-                params=("source", "channel", "cursor", "limit"),
-                result=("documents", "next_cursor"),
-                refusals=(
-                    Refusal(
-                        "UNKNOWN_SOURCE",
-                        "the source is not one of the registered sources",
-                    ),
-                    Refusal(
-                        "ALL_BACKENDS_FAILED",
-                        "every backend of the source ladder failed the request",
-                    ),
-                    Refusal(
-                        "CREDENTIAL_AUTHORITY_UNAVAILABLE",
-                        "the runtime credential authority is not available to the server",
-                    ),
-                ),
-            ),
-            ToolStep(
-                "pulselink_list_items",
                 params=("source", "channel", "cursor", "limit"),
                 result=("documents", "next_cursor"),
                 refusals=(
@@ -176,21 +119,6 @@ CONTRACTS = (
                     ),
                 ),
             ),
-            ToolStep(
-                "pulselink_transcribe",
-                params=("target", "source"),
-                result=("id", "url", "text"),
-                refusals=(
-                    Refusal(
-                        "TRANSCRIBER_UNAVAILABLE",
-                        "yt-dlp or the Whisper extra is not installed",
-                    ),
-                    Refusal(
-                        "ALL_BACKENDS_FAILED",
-                        "every backend of the source ladder failed the request",
-                    ),
-                ),
-            ),
         ),
     ),
     ToolUseContract(
@@ -198,16 +126,6 @@ CONTRACTS = (
         (
             ToolStep(
                 "pulse_status",
-                result=("source", "backend", "ok", "needs_auth", "detail"),
-                refusals=(
-                    Refusal(
-                        "CREDENTIAL_AUTHORITY_UNAVAILABLE",
-                        "the runtime credential authority is not available to the server",
-                    ),
-                ),
-            ),
-            ToolStep(
-                "pulselink_status",
                 result=("source", "backend", "ok", "needs_auth", "detail"),
                 refusals=(
                     Refusal(
@@ -247,7 +165,7 @@ CONTRACTS = (
 LINKS = (
     SurfaceLink(
         "search-a-source",
-        tools=("pulselink_sources", "pulse_search", "pulselink_search"),
+        tools=("pulse_sources", "pulse_search"),
         prompts=("pulselink-operator", "pulselink-web-researcher"),
         skills=(
             "pulselink-web-news",
@@ -257,7 +175,7 @@ LINKS = (
     ),
     SurfaceLink(
         "fetch-an-item",
-        tools=("pulse_fetch", "pulselink_fetch"),
+        tools=("pulse_fetch",),
         prompts=("pulselink-operator", "pulselink-web-researcher"),
         skills=(
             "pulselink-web-news",
@@ -267,19 +185,19 @@ LINKS = (
     ),
     SurfaceLink(
         "list-a-channel",
-        tools=("pulse_list", "pulselink_list_items"),
+        tools=("pulse_list",),
         prompts=("pulselink-operator", "pulselink-web-researcher"),
         skills=("pulselink-web-news", "pulselink-social-research"),
     ),
     SurfaceLink(
         "transcribe-media",
-        tools=("pulse_search", "pulse_transcribe", "pulselink_transcribe"),
+        tools=("pulse_search", "pulse_transcribe"),
         prompts=("pulselink-operator", "pulselink-media-analyst"),
         skills=("pulselink-media-transcripts",),
     ),
     SurfaceLink(
         "check-source-health",
-        tools=("pulse_status", "pulselink_status"),
+        tools=("pulse_status",),
         prompts=("pulselink-operator", "pulselink-source-steward"),
         skills=(
             "pulselink-web-news",
@@ -299,7 +217,7 @@ LINKS = (
     ),
     SurfaceLink(
         "pulselink-mcp-operations",
-        tools=("pulse_search", "pulse_fetch", "pulse_status", "pulselink_sources"),
+        tools=("pulse_search", "pulse_fetch", "pulse_status", "pulse_sources"),
         skills=("pulselink-mcp-operations",),
     ),
 )
@@ -347,3 +265,14 @@ ROLES = (
         "source-steward", tasks=("check-source-health", "ingest-source-to-graph")
     ),
 )
+
+# The effect of each hand-written tool the SDK cannot infer from an HTTP verb.
+EFFECTS = {
+    "pulse_sources": "read",
+    "pulse_search": "read",
+    "pulse_fetch": "read",
+    "pulse_list": "read",
+    "pulse_transcribe": "read",
+    "pulse_status": "read",
+    "pulse_ingest": "write",
+}

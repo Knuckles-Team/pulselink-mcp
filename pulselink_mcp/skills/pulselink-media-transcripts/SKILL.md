@@ -60,12 +60,9 @@ Transcription requires optional extras:
 | `pulse_search` | Search a `source` (`youtube`, `bilibili`, `podcast`) for a `query`. |
 | `pulse_fetch` | Fetch one video/episode: metadata + caption text if available. |
 | `pulse_transcribe` | Transcribe a `target` URL/id to text (`source` default `youtube`). |
+| `pulse_sources` | List the names of the registered sources. |
 | `pulse_status` | Per-source backend health (flags missing `yt-dlp`/Whisper). |
 | `pulse_ingest` | Search then push documents into the KG. |
-
-The same operations are also served as client-method tools that take the same arguments:
-`pulselink_search`, `pulselink_fetch`, `pulselink_list_items`, `pulselink_transcribe`,
-`pulselink_status` and `pulselink_sources` (the list of source names).
 
 ## Recipes
 Search YouTube:

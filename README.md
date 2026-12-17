@@ -165,26 +165,11 @@ This table is auto-generated from the live server — do not edit by hand.
 | `pulse_ingest` | `PULSETOOL` | Search/list a source and natively ingest the results into medulla. |
 | `pulse_list` | `PULSETOOL` | List items from a source channel/feed. CONCEPT:PK-OS.governance.search-fetch-list-transcribe |
 | `pulse_search` | `PULSETOOL` | Search a source and return normalized documents. CONCEPT:PK-OS.governance.search-fetch-list-transcribe |
+| `pulse_sources` | `PULSETOOL` | List the names of the registered sources. CONCEPT:PK-OS.governance.search-fetch-list-transcribe |
 | `pulse_status` | `PULSETOOL` | Per-source backend + credential health (the doctor). CONCEPT:PK-OS.governance.search-fetch-list-transcribe |
 | `pulse_transcribe` | `PULSETOOL` | Transcribe video/audio to text. CONCEPT:PK-OS.governance.audio-video-sources-transcript |
 
-#### Verbose 1:1 API-mapped tools (`MCP_TOOL_MODE=verbose` or `both`)
-
-<details>
-<summary>6 per-operation tools — one per public API method (click to expand)</summary>
-
-| MCP Tool | Toggle Env Var | Description |
-|----------|----------------|-------------|
-| `pulselink_fetch` | `PULSE_LINK_CLIENTTOOL` | Invoke the fetch operation. |
-| `pulselink_list_items` | `PULSE_LINK_CLIENTTOOL` | Invoke the list_items operation. |
-| `pulselink_search` | `PULSE_LINK_CLIENTTOOL` | Invoke the search operation. |
-| `pulselink_sources` | `PULSE_LINK_CLIENTTOOL` | Invoke the sources operation. |
-| `pulselink_status` | `PULSE_LINK_CLIENTTOOL` | Invoke the status operation. |
-| `pulselink_transcribe` | `PULSE_LINK_CLIENTTOOL` | Invoke the transcribe operation. |
-
-</details>
-
-_6 action-routed tool(s) · 6 verbose 1:1 tool(s). Each is enabled unless its `<DOMAIN>TOOL` toggle is set false; `MCP_TOOL_MODE` selects the surface (**`intent` default** — the six verb-tools, granular set loaded on demand · `condensed` action-routed · `verbose` 1:1 · `both`). Auto-generated — do not edit._
+_7 action-routed tool(s). Each is enabled unless its `<DOMAIN>TOOL` toggle is set false; `MCP_TOOL_MODE` selects the surface (**`intent` default** — the six verb-tools, granular set loaded on demand · `condensed` action-routed · `verbose` 1:1 · `both`). Auto-generated — do not edit._
 <!-- MCP-TOOLS-TABLE:END -->
 
 ---
@@ -273,7 +258,7 @@ The full list is in the [Available MCP Tools](#available-mcp-tools) table above.
 
 | Variable | Description | Default |
 |----------|-------------|---------|
-| `PULSETOOL` | Enable the PulseLink source tools (`pulse_search` / `pulse_list` / `pulse_fetch` / `pulse_transcribe` / `pulse_status`) | `True` |
+| `PULSETOOL` | Enable the PulseLink source tools (`pulse_search` / `pulse_list` / `pulse_fetch` / `pulse_transcribe` / `pulse_sources` / `pulse_status`) | `True` |
 
 ### Telemetry & governance
 | Variable | Description | Default |

@@ -11,17 +11,12 @@
   "agent": {
     "kind": "operator",
     "tools": [
-      "pulselink_sources",
+      "pulse_sources",
       "pulse_search",
-      "pulselink_search",
       "pulse_fetch",
-      "pulselink_fetch",
       "pulse_list",
-      "pulselink_list_items",
       "pulse_transcribe",
-      "pulselink_transcribe",
       "pulse_status",
-      "pulselink_status",
       "pulse_ingest"
     ],
     "skills": [
