@@ -45,11 +45,19 @@ The fleet operator and the engine rely on this behaviour of `pulselink-mcp`: Sub
 - **FR-001**: Default content. Rows: `CONN-PULSELINK-MCP-CONNECTOR-CONTENT-R001`.
 - **FR-002**: Register the offline bookmark reader. Rows: `CONN-PULSELINK-MCP-CONNECTOR-CONTENT-R002`.
 - **FR-003**: The packaged ontology extends only the core ontology and redeclares no core term (`CONN-PULSELINK-MCP-CONNECTOR-CONTENT-R003`).
+- **FR-004**: Media analyst agent: turn videos and podcast episodes into text for analysis. Rows: `CONN-PULSELINK-MCP-CONNECTOR-CONTENT-R007`.
+- **FR-005**: PulseLink operator agent. Rows: `CONN-PULSELINK-MCP-CONNECTOR-CONTENT-R008`.
+- **FR-006**: Source steward agent. Rows: `CONN-PULSELINK-MCP-CONNECTOR-CONTENT-R009`.
+- **FR-007**: Web researcher agent. Rows: `CONN-PULSELINK-MCP-CONNECTOR-CONTENT-R010`.
 
 ## Success Criteria
 
 - **SC-001**: `resources/list` includes `skill://` and `ontology://`; `prompts/list` includes each packaged prompt. Rows: `CONN-PULSELINK-MCP-CONNECTOR-CONTENT-R001`.
 - **SC-002**: Test: `tests/test_bookmark_tool_served.py::test_tool_reads_authorized_root_only` (L3) calls the tool for a file inside and a path outside the root. Rows: `CONN-PULSELINK-MCP-CONNECTOR-CONTENT-R002`.
+- **SC-003**: The prompt `pulselink-media-analyst` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-PULSELINK-MCP-CONNECTOR-CONTENT-R007`.
+- **SC-004**: The prompt `pulselink-operator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-PULSELINK-MCP-CONNECTOR-CONTENT-R008`.
+- **SC-005**: The prompt `pulselink-source-steward` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-PULSELINK-MCP-CONNECTOR-CONTENT-R009`.
+- **SC-006**: The prompt `pulselink-web-researcher` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-PULSELINK-MCP-CONNECTOR-CONTENT-R010`.
 
 ## Assumptions
 
@@ -88,3 +96,7 @@ The search result classes join with the classes other fleet connectors serve thr
 | FR-001 | `CONN-PULSELINK-MCP-CONNECTOR-CONTENT-R001` | plan.md Production caller chain | T-001 | tests/test_default_content_surfaces.py::test_default_content_surfaces |
 | FR-002 | `CONN-PULSELINK-MCP-CONNECTOR-CONTENT-R002` | plan.md Production caller chain | T-002 | tests/test_bookmark_tool_served.py::test_tool_reads_authorized_root_only |
 | FR-003 | `CONN-PULSELINK-MCP-CONNECTOR-CONTENT-R003` | plan.md Production caller chain | T-003 | tests/test_ontology_extends_core.py::test_pack_declares_no_core_term |
+| FR-004 | `CONN-PULSELINK-MCP-CONNECTOR-CONTENT-R007` | [plan.md](plan.md) | T-004 | [test-spec.md](test-spec.md) |
+| FR-005 | `CONN-PULSELINK-MCP-CONNECTOR-CONTENT-R008` | [plan.md](plan.md) | T-005 | [test-spec.md](test-spec.md) |
+| FR-006 | `CONN-PULSELINK-MCP-CONNECTOR-CONTENT-R009` | [plan.md](plan.md) | T-006 | [test-spec.md](test-spec.md) |
+| FR-007 | `CONN-PULSELINK-MCP-CONNECTOR-CONTENT-R010` | [plan.md](plan.md) | T-007 | [test-spec.md](test-spec.md) |

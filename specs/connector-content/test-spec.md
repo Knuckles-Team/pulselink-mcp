@@ -7,6 +7,10 @@ Governing spec: [spec.md](spec.md).
 | T-001 | `CONN-PULSELINK-MCP-CONNECTOR-CONTENT-R001` | `tests/test_default_content_surfaces.py::test_default_content_surfaces` | `resources/list` includes `skill://` and `ontology://`; `prompts/list` includes each packaged prompt. |
 | T-002 | `CONN-PULSELINK-MCP-CONNECTOR-CONTENT-R002` | `tests/test_bookmark_tool_served.py::test_tool_reads_authorized_root_only` | Test: `tests/test_bookmark_tool_served.py::test_tool_reads_authorized_root_only` (L3) calls the tool for a file inside and a path outside the root. |
 | T-003 | `CONN-PULSELINK-MCP-CONNECTOR-CONTENT-R003` | `tests/test_ontology_extends_core.py::test_pack_declares_no_core_term` | The packaged Turtle redeclares no core class or property. |
+| T-004 | `CONN-PULSELINK-MCP-CONNECTOR-CONTENT-R007` | `tests/test_agent_rows.py` | The prompt `pulselink-media-analyst` has exactly one row and the row names only tools the prompt holds. |
+| T-005 | `CONN-PULSELINK-MCP-CONNECTOR-CONTENT-R008` | `tests/test_agent_rows.py` | The prompt `pulselink-operator` has exactly one row and the row names only tools the prompt holds. |
+| T-006 | `CONN-PULSELINK-MCP-CONNECTOR-CONTENT-R009` | `tests/test_agent_rows.py` | The prompt `pulselink-source-steward` has exactly one row and the row names only tools the prompt holds. |
+| T-007 | `CONN-PULSELINK-MCP-CONNECTOR-CONTENT-R010` | `tests/test_agent_rows.py` | The prompt `pulselink-web-researcher` has exactly one row and the row names only tools the prompt holds. |
 
 ## Negative and boundary cases
 

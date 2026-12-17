@@ -173,6 +173,10 @@ None. The constitution check passed.
 
 - `CONN-PULSELINK-MCP-CONNECTOR-CONTENT-R001`: `pulselink-mcp` in `pyproject.toml` runs `pulselink_mcp.mcp_server:mcp_server`, which builds the server from the `scion_sdk.connector` entry point `pulselink_mcp:connector` (`pulselink_mcp/__init__.py:67`); the SDK `Connector` then lists the packaged skills, ontology and prompts.
 - `CONN-PULSELINK-MCP-CONNECTOR-CONTENT-R002`: process start runs `pulselink_mcp/mcp_server.py`, which calls `register_bookmark_tool(server, BookmarkReader(root=..))` from `scion_sdk.adapters.bookmark_source` when `PULSELINK_BOOKMARK_ROOT` is set.
+- `CONN-PULSELINK-MCP-CONNECTOR-CONTENT-R007`: MCP `prompts/list` -> `pulselink_mcp/prompts/pulselink-media-analyst.json` served by the SDK from the package.
+- `CONN-PULSELINK-MCP-CONNECTOR-CONTENT-R008`: MCP `prompts/list` -> `pulselink_mcp/prompts/pulselink-operator.json` served by the SDK from the package.
+- `CONN-PULSELINK-MCP-CONNECTOR-CONTENT-R009`: MCP `prompts/list` -> `pulselink_mcp/prompts/pulselink-source-steward.json` served by the SDK from the package.
+- `CONN-PULSELINK-MCP-CONNECTOR-CONTENT-R010`: MCP `prompts/list` -> `pulselink_mcp/prompts/pulselink-web-researcher.json` served by the SDK from the package.
 
 ## Cross-repo seams
 
