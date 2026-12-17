@@ -268,11 +268,11 @@ ROLES = (
 
 # The effect of each hand-written tool the SDK cannot infer from an HTTP verb.
 EFFECTS = {
-    "pulse_sources": "read",
-    "pulse_search": "read",
     "pulse_fetch": "read",
-    "pulse_list": "read",
-    "pulse_transcribe": "read",
-    "pulse_status": "read",
     "pulse_ingest": "write",
+    "pulse_list": "read",
+    "pulse_search": "read",
+    "pulse_sources": "read",
+    "pulse_status": "read",
+    "pulse_transcribe": "read",
 }

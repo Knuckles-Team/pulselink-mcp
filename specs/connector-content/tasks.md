@@ -16,3 +16,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [ ] T010 [US1] CONN-PULSELINK-MCP-CONNECTOR-CONTENT-R010 Web researcher agent.
 - [ ] T011 [US1] CONN-PULSELINK-MCP-CONNECTOR-CONTENT-R011 The connector declares what it provides to the core.
 - [ ] T012 [US1] CONN-PULSELINK-MCP-CONNECTOR-CONTENT-R012 Serve one generation of source tools, as pulse_*.
+- [ ] T013 [US1] CONN-PULSELINK-MCP-CONNECTOR-CONTENT-R017 Every hand-written tool states its effect: read, write or destructive.
