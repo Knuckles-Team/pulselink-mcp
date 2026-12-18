@@ -79,5 +79,22 @@ where = [ ".",]
 [tool.vulture]
 ignore_names = ["request", "config"]
 
+[tool.pipelines]
+# Tool names the connector no longer serves; each points to its successor:
+#   pulselink_search -> pulse_search
+#   pulselink_fetch -> pulse_fetch
+#   pulselink_list_items -> pulse_list
+#   pulselink_sources -> pulse_sources
+#   pulselink_status -> pulse_status
+#   pulselink_transcribe -> pulse_transcribe
+retired-tools = [
+  "pulselink_search",
+  "pulselink_fetch",
+  "pulselink_list_items",
+  "pulselink_sources",
+  "pulselink_status",
+  "pulselink_transcribe",
+]
+
 [tool.pipelines_hooks.ste]
 exempt = ["specs/*", "specs/**/*"]

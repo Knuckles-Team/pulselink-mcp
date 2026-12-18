@@ -17,6 +17,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Breaking: 6 tools of the previous release are no longer served (the pulselink_* tools derived from the client methods are served once, as pulse_*). They are listed under `[tool.pipelines] retired-tools` with their successors.
+
 ### Fixed
 - `pulse_*` tools no longer report a bare "Operation failed" when KG ingest is unavailable: the search result is returned with an `ingest` error block, and other failures carry their `cause`.
 - `pulse_*` tools no longer report a bare "Operation failed" when KG ingest is unavailable: the search result is returned with an `ingest` error block, and other failures carry their `cause`.
